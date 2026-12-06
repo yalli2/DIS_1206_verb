@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동사변화 연습 · 현재진행형 & 단순과거</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#faf7f2;--card:#fff;--ink:#1f2328;--mute:#6b7280;--line:#ebe5da;
+  --red:#c8102e;--red-soft:#fde8eb;--gold:#e9a100;--gold-soft:#fff4d6;
+  --green:#178a55;--green-soft:#e2f5eb;--blue:#2457c5;--blue-soft:#e9efff;
+  --orange:#d9661f;--orange-soft:#fdeedd;--r:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:90px;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+
+/* header */
+header{background:linear-gradient(130deg,#b40d29 0%,#d93a2b 55%,#efa300 100%);color:#fff;padding:26px 0 64px;position:relative;overflow:hidden}
+header::after{content:"¡Vamos!";position:absolute;right:-10px;bottom:-30px;font-size:120px;font-weight:900;opacity:.08;letter-spacing:-4px;pointer-events:none}
+.badge{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:3px 12px;border-radius:99px;font-size:13px;font-weight:600}
+header h1{margin:10px 0 4px;font-size:clamp(24px,4.4vw,36px);letter-spacing:-.5px;line-height:1.25}
+header p{margin:0;opacity:.92;font-size:15px}
+.hstats{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.hstat{background:rgba(255,255,255,.16);border-radius:12px;padding:8px 14px;font-size:13px}
+.hstat b{font-size:18px;margin-left:4px}
+.voicebtn{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:12px;padding:8px 14px;font-size:13px}
+.voicebtn:hover{background:rgba(255,255,255,.28)}
+
+/* tabs */
+nav.tabs{position:sticky;top:0;z-index:20;margin-top:-40px}
+.tabbar{display:flex;gap:6px;background:#fff;border-radius:18px;padding:6px;box-shadow:0 8px 28px rgba(80,30,10,.12);overflow-x:auto;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;border:0;background:transparent;padding:11px 14px;border-radius:13px;font-size:15px;font-weight:600;color:var(--mute);white-space:nowrap;transition:.15s}
+.tab:hover{background:#f6f1ea;color:var(--ink)}
+.tab.on{background:var(--red);color:#fff}
+section.panel{display:none;padding-top:22px}
+section.panel.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:18px}
+.card h2{margin:0 0 4px;font-size:22px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+.card h3{margin:22px 0 10px;font-size:17px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--red);color:#fff;font-size:15px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.jump{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}
+.jump:hover{border-color:var(--red);color:var(--red)}
+
+/* grammar tables */
+table.g{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15.5px}
+table.g th,table.g td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+table.g tr:last-child td{border-bottom:0}
+table.g th{background:#f7f2ea;font-weight:700;font-size:14px}
+table.g td:first-child{color:var(--mute);font-size:14px;background:#fcfaf6;text-align:left;white-space:nowrap}
+.end{color:var(--red);font-weight:700}
+.stem{color:var(--blue);font-weight:700}
+.scroll{overflow-x:auto}
+.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.rulebox{border-radius:14px;padding:16px;border:1px solid var(--line);background:#fffdf9}
+.rulebox .k{font-size:13px;color:var(--mute);font-weight:600}
+.rulebox .big{font-size:22px;font-weight:800;margin:2px 0 6px}
+.rulebox .ex{font-size:15.5px}
+.c-red{background:var(--red-soft);border-color:#f6c7cf}
+.c-gold{background:var(--gold-soft);border-color:#f3dc9f}
+.c-blue{background:var(--blue-soft);border-color:#cbd8fb}
+.c-green{background:var(--green-soft);border-color:#bfe6d1}
+.ojo{display:flex;gap:12px;align-items:flex-start;background:var(--orange-soft);border:1px solid #f5cfae;border-radius:14px;padding:14px 16px;margin:14px 0;font-size:15px}
+.ojo b.t{color:var(--orange);white-space:nowrap}
+.exlist{display:grid;gap:8px}
+.ex-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#fbf8f3;border:1px solid var(--line)}
+.ex-row .es{font-weight:600;font-size:16px}
+.ex-row .ko{color:var(--mute);font-size:14px}
+.say{flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:15px;display:grid;place-items:center}
+.say:hover{border-color:var(--red);background:var(--red-soft)}
+.tchips{display:flex;flex-wrap:wrap;gap:8px}
+.tchip{border:1px solid var(--line);background:#fff;border-radius:12px;padding:7px 12px;font-size:15px;display:flex;gap:8px;align-items:center}
+.tchip small{color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+
+/* practice */
+.seg{display:inline-flex;background:#f1ebe2;border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-weight:600;color:var(--mute);font-size:14.5px}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.vchips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.vchip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 13px;font-size:14.5px;font-weight:600}
+.vchip small{font-weight:500;color:var(--mute);margin-left:4px}
+.vchip.irr{border-style:dashed}
+.vchip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.vchip.on small{color:#ddd}
+.fill{width:100%;border-collapse:separate;border-spacing:0 8px}
+.fill td{padding:0 6px;vertical-align:middle}
+.fill td.lab{width:42%;font-weight:600;font-size:15px}
+.fill td.lab small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.inp{width:100%;font-size:17px;padding:10px 12px;border:2px solid var(--line);border-radius:11px;outline:none;background:#fff;transition:.15s}
+.inp:focus{border-color:var(--blue)}
+.inp.ok{border-color:var(--green);background:var(--green-soft)}
+.inp.acc{border-color:var(--gold);background:var(--gold-soft)}
+.inp.no{border-color:var(--red);background:var(--red-soft)}
+.fb{font-size:13px;margin-top:3px;min-height:0}
+.fb.ok{color:var(--green)}.fb.acc{color:#a77000}.fb.no{color:var(--red)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:700;font-size:15px;background:#efe9df;color:var(--ink)}
+.btn:hover{filter:brightness(.96)}
+.btn.pri{background:var(--red);color:#fff}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.ghost{background:#fff;border:1px solid var(--line)}
+.result{margin-top:14px;padding:12px 16px;border-radius:12px;font-weight:600;display:none}
+.result.show{display:block}
+.result.good{background:var(--green-soft);color:var(--green)}
+.result.mid{background:var(--gold-soft);color:#8a5c00}
+.result.bad{background:var(--red-soft);color:var(--red)}
+
+/* drill */
+.drill{text-align:center;padding:10px 0}
+.dtype{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+.t-ger{background:var(--blue-soft);color:var(--blue)}
+.t-prog{background:var(--green-soft);color:var(--green)}
+.t-pret{background:var(--red-soft);color:var(--red)}
+.dq{font-size:clamp(24px,5vw,34px);font-weight:800;letter-spacing:-.5px}
+.dq .pp{color:var(--blue)}
+.dmean{color:var(--mute);margin:2px 0 16px}
+.dinput{max-width:420px;margin:0 auto;font-size:22px;text-align:center}
+.dmeta{display:flex;justify-content:center;gap:18px;color:var(--mute);font-size:14px;margin-bottom:14px;flex-wrap:wrap}
+.dmeta b{color:var(--ink)}
+.bar{height:8px;background:#f1ebe2;border-radius:99px;overflow:hidden;max-width:420px;margin:0 auto 18px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));width:0;transition:.3s}
+.dfb{min-height:52px;margin-top:12px;font-size:16px;font-weight:600}
+.opts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 18px}
+.opt{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:14px}
+.summary{text-align:left;max-width:520px;margin:16px auto 0}
+.summary li{margin:4px 0}
+
+/* sentences */
+.sent{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:#fff}
+.sent .ko{font-size:17px;font-weight:700}
+.sent .tag{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-right:6px;vertical-align:2px}
+.sent .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sent .row .inp{flex:1 1 260px}
+.sent .small{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
+.sent .hint,.sent .ans{display:none;margin-top:8px;font-size:14.5px;padding:8px 12px;border-radius:10px}
+.sent .hint{background:var(--gold-soft)}
+.sent .ans{background:var(--blue-soft)}
+.sent .hint.show,.sent .ans.show{display:block}
+
+/* error find */
+.ef{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+.words{display:flex;flex-wrap:wrap;gap:8px;font-size:21px;margin:12px 0}
+.word{border:2px solid transparent;background:#f7f2ea;border-radius:10px;padding:4px 10px;font-weight:600}
+.word:hover{border-color:var(--gold)}
+.word.bad{background:var(--red-soft);border-color:var(--red);color:var(--red);text-decoration:line-through}
+.word.nope{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.efstep{display:none;margin-top:8px}
+.efstep.show{display:block}
+.why{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--blue-soft);font-size:15px}
+.why.show{display:block}
+.mistakes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.mis{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fffdf9;font-size:14.5px}
+.mis .w{color:var(--red);text-decoration:line-through;font-weight:700}
+.mis .r{color:var(--green);font-weight:800}
+
+/* accent bar */
+.accbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 12px}
+.accbar .wrap{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+.accbar span{font-size:13px;color:var(--mute);margin-right:4px}
+.acc{min-width:42px;height:42px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:19px;font-weight:600}
+.acc:hover{background:var(--blue-soft);border-color:var(--blue)}
+.acc:active{transform:scale(.94)}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:20px 0 10px}
+@media(max-width:600px){
+  .card{padding:16px}
+  .fill td.lab{width:38%}
+  .acc{min-width:36px;height:38px;font-size:17px}
+  header::after{font-size:80px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="badge">스페인어회화 I · 10과</span>
+    <h1>동사변화 연습실<br>현재진행형 &amp; 단순과거</h1>
+    <p>현재분사(-ando / -iendo) · estar + 현재분사 · 단순과거 규칙·불규칙</p>
+    <div class="hstats">
+      <div class="hstat">오늘 맞힌 문제<b id="hsCorrect">0</b></div>
+      <div class="hstat">연속 정답 최고<b id="hsBest">0</b></div>
+      <button class="voicebtn" id="rateBtn" title="발음 속도">🔊 발음 속도: 보통</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap">
+    <div class="tabbar" role="tablist">
+      <button class="tab on" data-tab="learn">📘 개념 정리</button>
+      <button class="tab" data-tab="table">✍️ 표 채우기</button>
+      <button class="tab" data-tab="drill">⚡ 스피드 드릴</button>
+      <button class="tab" data-tab="sent">🗣️ 문장 만들기</button>
+      <button class="tab" data-tab="err">🔍 틀린 곳 찾기</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= 개념 정리 ================= -->
+<section class="panel on" id="p-learn">
+  <div class="card" style="padding:16px 22px">
+    <div class="chips">
+      <a class="jump" href="#c1">1. 현재분사</a>
+      <a class="jump" href="#c2">2. 현재진행형</a>
+      <a class="jump" href="#c3">3. 단순과거 (규칙)</a>
+      <a class="jump" href="#c4">4. 단순과거 (불규칙)</a>
+    </div>
+  </div>
+
+  <!-- 1 현재분사 -->
+  <div class="card" id="c1">
+    <h2><span class="num">1</span>현재분사 <small style="font-size:15px;color:var(--mute);font-weight:500">el gerundio</small></h2>
+    <p class="sub">동사원형의 어미 -ar / -er / -ir 를 떼고 붙이면 끝!</p>
+    <div class="rule">
+      <div class="rulebox c-red"><div class="k">-ar 동사</div><div class="big">→ <span class="end">-ando</span></div><div class="ex">cant<u>ar</u> → cant<span class="end">ando</span></div></div>
+      <div class="rulebox c-blue"><div class="k">-er · -ir 동사</div><div class="big">→ <span class="end">-iendo</span></div><div class="ex">com<u>er</u> → com<span class="end">iendo</span><br>viv<u>ir</u> → viv<span class="end">iendo</span></div></div>
+    </div>
+    <h3>✔︎ 바꿔 보기</h3>
+    <div class="tchips">
+      <div class="tchip">ordenar → <b>orden<span class="end">ando</span></b><small>정리하다</small></div>
+      <div class="tchip">correr → <b>corr<span class="end">iendo</span></b><small>달리다</small></div>
+      <div class="tchip">salir → <b>sal<span class="end">iendo</span></b><small>나가다</small></div>
+    </div>
+    <div class="ojo"><b class="t">⚠️ 주의</b><div><b>ordenado</b>(X)는 과거분사예요. 현재분사는 <b>-ando</b> → <b>ordenando</b>(O)</div></div>
+
+    <h3>불규칙 현재분사 — 3가지 패턴</h3>
+    <div class="rule">
+      <div class="rulebox c-gold"><div class="k">① 어간 e → i</div><div class="ex">decir → <b>d<span class="stem">i</span>ciendo</b><br>venir → <b>v<span class="stem">i</span>niendo</b> <small>(오다)</small><br>pedir → <b>p<span class="stem">i</span>diendo</b> <small>(주문·요청하다)</small></div></div>
+      <div class="rulebox c-green"><div class="k">② 어간 o → u</div><div class="ex">dormir → <b>d<span class="stem">u</span>rmiendo</b> <small>(자다)</small></div></div>
+      <div class="rulebox c-blue"><div class="k">③ 모음 + iendo → <b>yendo</b></div><div class="ex">leer → <b>le<span class="stem">yendo</span></b> <small>(읽다)</small><br>ir → <b><span class="stem">yendo</span></b> <small>(가다)</small></div></div>
+    </div>
+
+    <h3>용법: 동시 동작 “~하면서”</h3>
+    <div class="exlist" data-ex="ger"></div>
+  </div>
+
+  <!-- 2 현재진행형 -->
+  <div class="card" id="c2">
+    <h2><span class="num">2</span>현재진행형 <small style="font-size:15px;color:var(--mute);font-weight:500">~하는 중이다 (~하고 있다)</small></h2>
+    <p class="sub"><b>estar 동사의 현재형 + 현재분사</b></p>
+    <div class="grid2">
+      <div class="scroll"><table class="g">
+        <tr><th>인칭</th><th>estar</th><th>+ 현재분사</th></tr>
+        <tbody id="estarTbl"></tbody>
+      </table></div>
+      <div>
+        <div class="ojo" style="margin-top:0"><b class="t">¡Ojo!</b><div>현재분사는 <b>성·수의 형태가 변하지 않는다.</b><br>Ella está cant<b>ando</b> · Ellos están cant<b>ando</b><br><span style="color:var(--red)">✗ cantanda · cantandos</span></div></div>
+        <div class="ojo"><b class="t">✍️ 강세</b><div>estás · está · estáis · están 에는 <b>강세 표시</b>가 꼭 필요해요. <span style="color:var(--red)">estan ✗</span></div></div>
+      </div>
+    </div>
+    <h3>예문</h3>
+    <div class="exlist" data-ex="prog"></div>
+  </div>
+
+  <!-- 3 단순과거 규칙 -->
+  <div class="card" id="c3">
+    <h2><span class="num">3</span>단순과거 · 규칙형 <small style="font-size:15px;color:var(--mute);font-weight:500">el pretérito indefinido</small></h2>
+    <p class="sub">과거의 어느 시점에 발생하여 <b>끝난</b> 동작이나 상태를 표현한다.</p>
+    <div class="scroll"><table class="g" id="regTbl"></table></div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="ojo" style="margin:0"><b class="t">💡 Tip</b><div><b>-er</b>와 <b>-ir</b> 동사는 어미가 똑같아요.<br>yo <b>-é / -í</b>, él <b>-ó / -ió</b> 는 강세 표시 필수!</div></div>
+      <div class="ojo" style="margin:0"><b class="t">💡 Tip</b><div><b>hablamos, abrimos</b>는 현재형과 모양이 같아요. <b>ayer, el año pasado</b> 같은 시간 표현으로 구분!</div></div>
+    </div>
+    <h3>함께 쓰는 시간 표현</h3>
+    <div class="tchips" id="timeChips"></div>
+    <h3>예문</h3>
+    <div class="exlist" data-ex="pretReg"></div>
+  </div>
+
+  <!-- 4 단순과거 불규칙 -->
+  <div class="card" id="c4">
+    <h2><span class="num">4</span>단순과거 · 불규칙형</h2>
+    <p class="sub">파란색은 바뀐 어간이에요. 패턴으로 묶어서 외우면 쉬워요.</p>
+    <div class="rule">
+      <div class="rulebox c-red"><div class="k">A. ser = ir</div><div class="ex">fui, fuiste, fue …<br>두 동사의 형태가 완전히 같아요! 문맥으로 구분.<br><small>Fui al parque. (갔다) / Fui estudiante. (~였다)</small></div></div>
+      <div class="rulebox c-blue"><div class="k">B. 강한 어간 + 공통 어미</div><div class="ex">estar <b class="stem">estuv-</b> · tener <b class="stem">tuv-</b> · poder <b class="stem">pud-</b> · poner <b class="stem">pus-</b> · hacer <b class="stem">hic-</b> · venir <b class="stem">vin-</b><br>어미: <b class="end">-e, -iste, -o, -imos, -isteis, -ieron</b><br><small>👉 강세 표시 없음! (pude ✓ pudé ✗)<br>👉 hacer의 él형만 <b>hizo</b></small></div></div>
+      <div class="rulebox c-gold"><div class="k">C. ver</div><div class="ex">vi, viste, vio, vimos, visteis, vieron<br><small>👉 한 음절이라 강세 표시 없음 (vio ✓ vió ✗)</small></div></div>
+      <div class="rulebox c-green"><div class="k">D. dormir (o → u)</div><div class="ex">3인칭에서만 어간이 바뀌어요.<br><b>d<span class="stem">u</span>rmió</b>, <b>d<span class="stem">u</span>rmieron</b></div></div>
+    </div>
+    <h3>불규칙 변화표</h3>
+    <div class="scroll"><table class="g" id="irrTbl1"></table></div>
+    <div style="height:12px"></div>
+    <div class="scroll"><table class="g" id="irrTbl2"></table></div>
+    <div style="height:12px"></div>
+    <div class="scroll"><table class="g" id="irrTbl3"></table></div>
+    <h3>예문</h3>
+    <div class="exlist" data-ex="pretIrr"></div>
+  </div>
+</section>
+
+<!-- ================= 표 채우기 ================= -->
+<section class="panel" id="p-table">
+  <div class="card">
+    <h2>✍️ 변화표 채우기</h2>
+    <p class="sub">워크시트처럼 빈칸을 채우고 <b>채점</b>을 눌러 보세요. 노란색은 <b>강세 표시만</b> 틀린 경우예요.</p>
+    <div class="seg" id="tblMode">
+      <button data-m="ger" class="on">현재분사</button>
+      <button data-m="estar">estar 현재형</button>
+      <button data-m="pret">단순과거</button>
+    </div>
+    <div id="tblVerbs" class="vchips"></div>
+    <div id="tblArea"></div>
+    <div class="btns">
+      <button class="btn pri" id="tblCheck">채점하기</button>
+      <button class="btn ghost" id="tblShow">정답 보기</button>
+      <button class="btn ghost" id="tblReset">다시 하기</button>
+    </div>
+    <div class="result" id="tblResult"></div>
+  </div>
+</section>
+
+<!-- ================= 스피드 드릴 ================= -->
+<section class="panel" id="p-drill">
+  <div class="card">
+    <h2>⚡ 스피드 드릴</h2>
+    <p class="sub">무작위로 나오는 동사를 바로 바꿔 보세요. 한 판에 10문제! <b>Enter</b>로 제출, 다시 <b>Enter</b>로 다음 문제.</p>
+    <div class="opts" id="drillOpts">
+      <label class="opt"><input type="checkbox" value="ger" checked> 현재분사</label>
+      <label class="opt"><input type="checkbox" value="prog" checked> 현재진행형</label>
+      <label class="opt"><input type="checkbox" value="pret" checked> 단순과거</label>
+      <label class="opt"><input type="checkbox" id="onlyIrr"> 불규칙만</label>
+    </div>
+    <div class="drill" id="drillBox">
+      <div class="dmeta"><span>문제 <b id="dNo">1</b>/10</span><span>점수 <b id="dScore">0</b></span><span>연속 <b id="dStreak">0</b>🔥</span></div>
+      <div class="bar"><i id="dBar"></i></div>
+      <span class="dtype" id="dType"></span>
+      <div class="dq" id="dQ"></div>
+      <div class="dmean" id="dMean"></div>
+      <input class="inp dinput" id="dInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="정답 입력">
+      <div class="dfb" id="dFb"></div>
+      <div class="btns" style="justify-content:center">
+        <button class="btn pri" id="dSubmit">제출</button>
+        <button class="btn ghost" id="dSkip">모르겠어요</button>
+      </div>
+    </div>
+    <div class="drill" id="drillEnd" style="display:none"></div>
+  </div>
+</section>
+
+<!-- ================= 문장 만들기 ================= -->
+<section class="panel" id="p-sent">
+  <div class="card">
+    <h2>🗣️ 문장 만들기</h2>
+    <p class="sub">워크시트 연습문제를 스페인어로 써 보세요. 문장 끝 마침표는 없어도 괜찮아요.</p>
+    <div class="seg" id="sentFilter">
+      <button data-f="all" class="on">전체</button>
+      <button data-f="ger">~하면서</button>
+      <button data-f="prog">현재진행형</button>
+      <button data-f="pret">단순과거</button>
+    </div>
+    <div id="sentList" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<!-- ================= 틀린 곳 찾기 ================= -->
+<section class="panel" id="p-err">
+  <div class="card">
+    <h2>🔍 틀린 곳 찾아 고치기</h2>
+    <p class="sub">① 틀린 단어를 <b>클릭</b>하고 ② 올바르게 고쳐 쓰세요.</p>
+    <div class="dmeta" style="justify-content:flex-start"><span>문제 <b id="eNo">1</b>/<b id="eTot">0</b></span><span>맞힘 <b id="eScore">0</b></span></div>
+    <div class="ef">
+      <div id="eSent" class="words"></div>
+      <div class="efstep" id="eStep">
+        <div style="font-size:14px;color:var(--mute);margin-bottom:6px">올바른 형태를 써 보세요</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input class="inp" id="eInput" style="max-width:300px" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button class="btn pri" id="eCheck">확인</button>
+        </div>
+      </div>
+      <div class="dfb" id="eFb" style="text-align:left;min-height:28px"></div>
+      <div class="why" id="eWhy"></div>
+      <div class="btns">
+        <button class="btn ghost" id="eReveal">정답 보기</button>
+        <button class="btn blue" id="eNext">다음 문제 →</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>📌 자주 하는 실수 모음</h2>
+    <p class="sub">시험 전에 한 번 더 확인!</p>
+    <div class="mistakes" id="misList"></div>
+  </div>
+</section>
+
+<footer>스페인어회화 I · 10과 현재진행형 &amp; 단순과거 복습 사이트</footer>
+</main>
+
+<div class="accbar">
+  <div class="wrap">
+    <span>특수문자</span>
+    <button class="acc">á</button><button class="acc">é</button><button class="acc">í</button><button class="acc">ó</button><button class="acc">ú</button><button class="acc">ñ</button><button class="acc">ü</button><button class="acc">¿</button><button class="acc">¡</button>
+  </div>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const PS=['Yo','Tú','Él/Ella/Usted','Nosotros/as','Vosotros/as','Ellos/Ellas/Ustedes'];
+const PSHORT=[['yo'],['tú'],['él','ella','usted'],['nosotros','nosotras'],['vosotros','vosotras'],['ellos','ellas','ustedes']];
+const ESTAR=['estoy','estás','está','estamos','estáis','están'];
+const MEAN={cantar:'노래하다',comer:'먹다',vivir:'살다',ordenar:'정리하다',correr:'달리다',salir:'나가다',hablar:'말하다',beber:'마시다',abrir:'열다',estudiar:'공부하다',tomar:'마시다·잡다',cenar:'저녁 먹다',ver:'보다',jugar:'놀다',preparar:'준비하다',descansar:'쉬다',limpiar:'청소하다',caminar:'걷다',trabajar:'일하다',comprar:'사다',ir:'가다',leer:'읽다',dormir:'자다',decir:'말하다',venir:'오다',pedir:'주문·요청하다',ser:'~이다',estar:'~에 있다',hacer:'하다·만들다',poder:'~할 수 있다',tener:'가지다',poner:'놓다',escribir:'쓰다',aprender:'배우다'};
+const GER_IRR={ir:'yendo',leer:'leyendo',dormir:'durmiendo',decir:'diciendo',venir:'viniendo',pedir:'pidiendo'};
+const GER_VERBS=['cantar','comer','vivir','ordenar','correr','salir','hablar','beber','abrir','estudiar','tomar','cenar','ver','jugar','preparar','descansar','limpiar','caminar','trabajar','escribir','aprender', ...Object.keys(GER_IRR)];
+const PRET_IRR={
+  ser:['fui','fuiste','fue','fuimos','fuisteis','fueron'],
+  ir:['fui','fuiste','fue','fuimos','fuisteis','fueron'],
+  estar:['estuve','estuviste','estuvo','estuvimos','estuvisteis','estuvieron'],
+  hacer:['hice','hiciste','hizo','hicimos','hicisteis','hicieron'],
+  poder:['pude','pudiste','pudo','pudimos','pudisteis','pudieron'],
+  venir:['vine','viniste','vino','vinimos','vinisteis','vinieron'],
+  ver:['vi','viste','vio','vimos','visteis','vieron'],
+  dormir:['dormí','dormiste','durmió','dormimos','dormisteis','durmieron'],
+  tener:['tuve','tuviste','tuvo','tuvimos','tuvisteis','tuvieron'],
+  poner:['puse','pusiste','puso','pusimos','pusisteis','pusieron']
+};
+const PRET_REG=['hablar','beber','abrir','cenar','vivir','comprar','trabajar','comer','estudiar','cantar','escribir','aprender'];
+const STEMS={ser:['fu'],ir:['fu'],estar:['estuv'],hacer:['hic','hiz'],poder:['pud'],venir:['vin'],tener:['tuv'],poner:['pus'],dormir:['durm'],ver:[]};
+
+function gerund(v){ if(GER_IRR[v]) return GER_IRR[v]; const st=v.slice(0,-2); return v.endsWith('ar')? st+'ando' : st+'iendo'; }
+function pret(v){ if(PRET_IRR[v]) return PRET_IRR[v]; const st=v.slice(0,-2);
+  return (v.endsWith('ar')?['é','aste','ó','amos','asteis','aron']:['í','iste','ió','imos','isteis','ieron']).map(x=>st+x); }
+const isIrrGer=v=>!!GER_IRR[v], isIrrPret=v=>!!PRET_IRR[v];
+
+/* examples */
+const EX={
+ ger:[['Javier estudia tomando un café.','하비에르는 커피를 마시면서 공부한다.'],['Mi padre cena viendo la televisión.','나의 아버지는 TV를 보면서 저녁을 먹는다.']],
+ prog:[['¿Por qué no estáis jugando fuera?','너희는 왜 밖에서 놀고 있지 않니?'],['Porque está lloviendo.','왜냐하면 비가 오고 있기 때문이야.'],['Ellos están durmiendo en el salón.','그들은 거실에서 자고 있다.'],['Ella está leyendo una revista.','그녀는 잡지를 읽고 있다.']],
+ pretReg:[['El año pasado nevó mucho.','작년에 눈이 많이 왔다. (nevar 눈이 오다)'],['Ella cenó con su jefe.','그녀는 상사와 저녁 식사를 했다.'],['Yo viví en México hace nueve años.','나는 9년 전에 멕시코에 살았다.']],
+ pretIrr:[['¿Dónde estuviste ayer?','어제 어디에 있었니?'],['Ayer estuve en la escuela.','어제 학교에 있었어.'],['¿Qué hiciste anoche?','어젯밤에 뭐 했니?'],['Anoche hice ejercicio.','어젯밤에 운동했어.']]
+};
+const TIMES=[['ayer','어제'],['anoche','어젯밤'],['la semana pasada','지난주'],['el mes pasado','지난달'],['el año pasado','작년'],['hace dos años','2년 전'],['hace tres semanas','3주 전'],['hace cinco días','5일 전'],['en 2022','2022년에']];
+
+/* sentences */
+const SENT=[
+ {t:'ger',ko:'그는 노래하면서 청소한다.',hint:'limpiar 청소하다 · cantar 노래하다',ans:['Él limpia cantando.']},
+ {t:'ger',ko:'나는 아이스크림 한 개를 먹으면서 걷는다.',hint:'caminar 걷다 · comer 먹다 · un helado 아이스크림',ans:['Yo camino comiendo un helado.']},
+ {t:'ger',ko:'나의 아버지는 TV를 보면서 저녁을 먹는다.',hint:'cenar 저녁 먹다 · ver 보다 · la televisión',ans:['Mi padre cena viendo la televisión.','Mi padre cena viendo la tele.']},
+ {t:'prog',ko:'나의 아들은 음식을 준비하고 있다.',hint:'estar + preparar · la comida',ans:['Mi hijo está preparando la comida.']},
+ {t:'prog',ko:'너의 조카는 음료 한 잔을 주문하고 있다.',hint:'pedir 주문하다 (불규칙!) · una bebida',ans:['Tu sobrino está pidiendo una bebida.']},
+ {t:'prog',ko:'그녀는 잡지를 읽고 있다.',hint:'leer → ? (불규칙) · una revista',ans:['Ella está leyendo una revista.']},
+ {t:'prog',ko:'그들은 거실에서 자고 있다.',hint:'dormir → ? · en el salón',ans:['Ellos están durmiendo en el salón.']},
+ {t:'pret',ko:'지난달에 나의 부모님은 나에게 침대 한 개를 사 주셨다.',hint:'el mes pasado · comprar · me · una cama',ans:['El mes pasado mis padres me compraron una cama.','Mis padres me compraron una cama el mes pasado.']},
+ {t:'pret',ko:'어제 Julio는 늦게 일어났다.',hint:'ayer · levantarse 일어나다 · tarde',ans:['Ayer Julio se levantó tarde.','Julio se levantó tarde ayer.']},
+ {t:'pret',ko:'그녀는 상사와 저녁 식사를 했다.',hint:'cenar · con su jefe',ans:['Ella cenó con su jefe.']},
+ {t:'pret',ko:'나는 9년 전에 멕시코에 살았다.',hint:'vivir · hace nueve años',ans:['Yo viví en México hace nueve años.','Hace nueve años yo viví en México.']},
+ {t:'pret',ko:'어젯밤에 나는 운동했다.',hint:'anoche · hacer ejercicio',ans:['Anoche hice ejercicio.','Anoche yo hice ejercicio.']},
+ {t:'pret',ko:'그들은 공원에 갔다.',hint:'ir (불규칙) · a + el = al · el parque',ans:['Ellos fueron al parque.']},
+ {t:'pret',ko:'지난주에 너는 일해야 했다.',hint:'la semana pasada · tener que + 동사원형 (~해야 하다)',ans:['La semana pasada tuviste que trabajar.','La semana pasada tú tuviste que trabajar.','Tuviste que trabajar la semana pasada.','Tú tuviste que trabajar la semana pasada.']},
+ {t:'pret',ko:'그는 테이블 위에 열쇠를 놓았다.',hint:'poner (불규칙) · la llave · en / sobre la mesa',ans:['Él puso la llave en la mesa.','Él puso la llave sobre la mesa.','Él puso las llaves en la mesa.','Él puso las llaves sobre la mesa.','Él puso la llave encima de la mesa.']}
+];
+
+/* error-find */
+const ERR=[
+ {s:'Él está descansanda en la habitación.',w:'descansanda',f:'descansando',why:'현재분사는 성·수 변화가 없어요. 항상 <b>-ando</b> / <b>-iendo</b>.'},
+ {s:'Yo estoy deciendo la verdad.',w:'deciendo',f:'diciendo',why:'decir는 어간 <b>e → i</b> 불규칙: <b>diciendo</b>.'},
+ {s:'Mi hermana está ordenado su cuarto.',w:'ordenado',f:'ordenando',why:'<b>-ado</b>는 과거분사! 현재분사는 <b>-ando</b> → ordenando.'},
+ {s:'Ellos estan jugando al fútbol.',w:'estan',f:'están',why:'estar의 ellos형은 <b>están</b> — 강세 표시가 꼭 필요해요.'},
+ {s:'Ella está leiendo una revista.',w:'leiendo',f:'leyendo',why:'모음 뒤에서는 -iendo → <b>-yendo</b>: leyendo.'},
+ {s:'Los niños están durmiendos.',w:'durmiendos',f:'durmiendo',why:'주어가 복수여도 현재분사는 그대로: <b>durmiendo</b>.'},
+ {s:'Mi madre está piediendo un café.',w:'piediendo',f:'pidiendo',why:'pedir는 어간 <b>e → i</b>: <b>pidiendo</b>.'},
+ {s:'Ayer Julio se levanto tarde.',w:'levanto',f:'levantó',why:'<b>levanto</b>는 “나는 일으킨다”(현재). 3인칭 과거는 <b>levantó</b> — 강세가 뜻을 바꿔요!'},
+ {s:'Nosotros hizimos la tarea.',w:'hizimos',f:'hicimos',why:'hacer의 과거 어간은 <b>hic-</b>. <b>z</b>는 él형 <b>hizo</b>에만!'},
+ {s:'Yo pudé terminar el trabajo.',w:'pudé',f:'pude',why:'강한 어간 과거(estuve, tuve, pude, puse, hice, vine)는 <b>강세 표시 없음</b>.'},
+ {s:'Él estuvó en casa ayer.',w:'estuvó',f:'estuvo',why:'강한 어간 과거의 él형은 <b>-o</b> (강세 없음): estuvo.'},
+ {s:'Mi abuelo dormió diez horas.',w:'dormió',f:'durmió',why:'dormir는 3인칭(él, ellos)에서 <b>o → u</b>: durmió.'},
+ {s:'Anoche hice exercicio.',w:'exercicio',f:'ejercicio',why:'스페인어 철자는 <b>ejercicio</b> (x가 아니라 j).'},
+ {s:'Yo vió una película anoche.',w:'vió',f:'vi',why:'ver의 yo형은 <b>vi</b>. (él형도 vio — 강세 표시 없음)'},
+ {s:'Ellos venieron a mi casa.',w:'venieron',f:'vinieron',why:'venir의 과거 어간은 <b>vin-</b>: vinieron.'},
+ {s:'Tú tuvistes que trabajar.',w:'tuvistes',f:'tuviste',why:'tú의 과거 어미는 <b>-iste</b> (끝에 s 없음!).'},
+ {s:'Ella hablo con su jefe.',w:'hablo',f:'habló',why:'<b>hablo</b> = 나는 말한다(현재). 그녀는 말했다 = <b>habló</b>.'}
+];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s).toLowerCase().replace(/[¿?¡!.,;:"“”]/g,' ').replace(/\s+/g,' ').trim();
+const deacc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').normalize('NFC');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function judge(input,answers){
+  const n=norm(input); if(!n) return 'empty';
+  if(answers.some(a=>norm(a)===n)) return 'ok';
+  if(answers.some(a=>deacc(norm(a))===deacc(n))) return 'acc';
+  return 'no';
+}
+/* subject pronoun optional (Spanish drops it) */
+const PRON=/^(yo|tú|él|ella|usted|nosotros|nosotras|vosotros|vosotras|ellos|ellas|ustedes) /;
+function expand(ans){
+  const out=new Set();
+  ans.forEach(a=>{const n=norm(a);out.add(n);
+    const m=n.match(PRON); if(m) out.add(n.slice(m[0].length));
+    // pronoun after a leading time expression
+    const t=n.match(/^(ayer|anoche|la semana pasada|el mes pasado|el año pasado|hace nueve años) (yo|tú|él|ella|ellos) /);
+    if(t) out.add(n.replace(' '+t[2]+' ',' '));
+  });
+  return [...out];
+}
+
+/* stats */
+let stats={correct:0,best:0,day:''};
+try{const s=JSON.parse(localStorage.getItem('dis1206_verb')||'null');const today=new Date().toDateString();
+  if(s){stats=s; if(s.day!==today){stats.correct=0;stats.day=today;}} else stats.day=today;}catch(e){}
+function saveStats(){try{localStorage.setItem('dis1206_verb',JSON.stringify(stats));}catch(e){} $('#hsCorrect').textContent=stats.correct;$('#hsBest').textContent=stats.best;}
+function addCorrect(n=1){stats.correct+=n;saveStats();}
+saveStats();
+
+/* ---------- speech ---------- */
+let voice=null, rate=0.9;
+const RATES=[[0.9,'보통'],[0.7,'느리게'],[1.05,'빠르게']]; let rIdx=0;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  const vs=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)); if(!vs.length) return;
+  const score=v=>{let s=0;const n=v.name;
+    if(/natural|neural|online/i.test(n)) s+=50; if(/google/i.test(n)) s+=30;
+    if(/m[oó]nica|paulina|elvira|dalia|helena|marisol|alvaro|jorge/i.test(n)) s+=20;
+    if(/es-ES/i.test(v.lang)) s+=6; if(/es-MX/i.test(v.lang)) s+=4; return s;};
+  voice=vs.sort((a,b)=>score(b)-score(a))[0];
+}
+if('speechSynthesis' in window){pickVoice(); speechSynthesis.onvoiceschanged=pickVoice;}
+function say(t){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t);
+  u.lang=voice?voice.lang:'es-ES'; if(voice) u.voice=voice; u.rate=rate; speechSynthesis.speak(u);
+}
+$('#rateBtn').onclick=()=>{rIdx=(rIdx+1)%RATES.length;rate=RATES[rIdx][0];$('#rateBtn').textContent='🔊 발음 속도: '+RATES[rIdx][1];say('Hola, ¿qué tal?');};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]'); if(b){e.preventDefault();say(b.dataset.say);}});
+const sayBtn=t=>`<button class="say" data-say="${esc(t)}" title="듣기">🔊</button>`;
+
+/* ---------- tabs ---------- */
+function openTab(id){
+  $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===id));
+  $$('section.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
+  try{history.replaceState(null,'','#'+id);}catch(e){}
+  if(id==='drill'&&!drill.started) startDrill();
+}
+$$('.tab').forEach(t=>t.onclick=()=>{openTab(t.dataset.tab);window.scrollTo({top:0,behavior:'smooth'});});
+$$('a.jump').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'});});
+
+/* ---------- accent bar ---------- */
+let lastInput=null;
+document.addEventListener('focusin',e=>{if(e.target.matches('input.inp')) lastInput=e.target;});
+$$('.acc').forEach(b=>{
+  b.addEventListener('mousedown',e=>e.preventDefault());
+  b.onclick=()=>{const el=(document.activeElement&&document.activeElement.matches('input.inp'))?document.activeElement:lastInput;
+    if(!el) return; const s=el.selectionStart??el.value.length, en=el.selectionEnd??el.value.length;
+    el.value=el.value.slice(0,s)+b.textContent+el.value.slice(en); el.focus(); el.setSelectionRange(s+1,s+1);
+    el.dispatchEvent(new Event('input'));};
+});
+
+/* ---------- learn section ---------- */
+$$('.exlist').forEach(box=>{box.innerHTML=EX[box.dataset.ex].map(([es,ko])=>`<div class="ex-row">${sayBtn(es)}<div><div class="es">${esc(es)}</div><div class="ko">${esc(ko)}</div></div></div>`).join('');});
+$('#estarTbl').innerHTML=PS.map((p,i)=>`<tr><td>${p}</td><td><b>${ESTAR[i]}</b> ${sayBtn(ESTAR[i])}</td><td style="color:var(--mute)">${['cantando','comiendo','viviendo','leyendo','durmiendo','diciendo'][i]}</td></tr>`).join('');
+$('#timeChips').innerHTML=TIMES.map(([es,ko])=>`<button class="tchip" data-say="${es}">🔊 <b>${es}</b><small>${ko}</small></button>`).join('');
+function regCell(v,i){const f=pret(v)[i], st=v.slice(0,-2); return `${st}<span class="end">${f.slice(st.length)}</span>`;}
+$('#regTbl').innerHTML=`<tr><th></th><th>-ar: hablar</th><th>-er: beber</th><th>-ir: abrir</th></tr>`+
+  PS.map((p,i)=>`<tr><td>${p}</td>${['hablar','beber','abrir'].map(v=>`<td>${regCell(v,i)}</td>`).join('')}</tr>`).join('');
+function hl(v,f){const st=(STEMS[v]||[]).filter(s=>f.startsWith(s)).sort((a,b)=>b.length-a.length)[0];
+  return st?`<span class="stem">${st}</span>${f.slice(st.length)}`:f;}
+function irrTable(vs){return `<tr><th></th>${vs.map(v=>`<th>${v}${v==='ser'?'/ir':''}<br><small style="font-weight:500;color:var(--mute)">${v==='ser'?'~이다/가다':MEAN[v]}</small></th>`).join('')}</tr>`+
+  PS.map((p,i)=>`<tr><td>${p}</td>${vs.map(v=>`<td>${hl(v,PRET_IRR[v][i])}</td>`).join('')}</tr>`).join('');}
+$('#irrTbl1').innerHTML=irrTable(['ser','estar','hacer','poder']);
+$('#irrTbl2').innerHTML=irrTable(['venir','tener','poner']);
+$('#irrTbl3').innerHTML=irrTable(['ver','dormir']);
+
+/* ---------- table fill ---------- */
+let tMode='ger', tVerb='hacer', tItems=[];
+const PRET_ALL=[...Object.keys(PRET_IRR).filter(v=>v!=='ir'),...PRET_REG.slice(0,3)];
+function renderVerbChips(){
+  const box=$('#tblVerbs');
+  if(tMode!=='pret'){box.innerHTML='';box.style.display='none';return;}
+  box.style.display='flex';
+  box.innerHTML=PRET_ALL.map(v=>`<button class="vchip ${isIrrPret(v)?'irr':''} ${v===tVerb?'on':''}" data-v="${v}">${v==='ser'?'ser/ir':v}<small>${v==='ser'?'~이다/가다':MEAN[v]}</small></button>`).join('')+
+    `<span style="font-size:12.5px;color:var(--mute);align-self:center;margin-left:4px">점선 = 불규칙</span>`;
+  $$('#tblVerbs .vchip').forEach(b=>b.onclick=()=>{tVerb=b.dataset.v;renderVerbChips();buildTable();});
+}
+function buildTable(){
+  $('#tblResult').className='result';
+  if(tMode==='ger'){
+    const irr=shuffle(Object.keys(GER_IRR)).slice(0,4), reg=shuffle(GER_VERBS.filter(v=>!GER_IRR[v])).slice(0,6);
+    tItems=shuffle([...irr,...reg]).map(v=>({lab:`${v}<small>${MEAN[v]}${isIrrGer(v)?' · 불규칙':''}</small>`,ans:gerund(v)}));
+  } else if(tMode==='estar'){
+    tItems=PS.map((p,i)=>({lab:`${p}<small>estar + 현재분사</small>`,ans:ESTAR[i]}));
+  } else {
+    tItems=PS.map((p,i)=>({lab:`${p}<small>${tVerb==='ser'?'ser/ir':tVerb} · 단순과거</small>`,ans:pret(tVerb)[i]}));
+  }
+  $('#tblArea').innerHTML=`<table class="fill">${tItems.map((it,i)=>`<tr><td class="lab">${it.lab}</td><td><input class="inp" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="fb" id="tfb${i}"></div></td></tr>`).join('')}</table>`;
+  $$('#tblArea .inp').forEach(inp=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'){const n=$(`#tblArea .inp[data-i="${+inp.dataset.i+1}"]`); if(n) n.focus(); else checkTable();}}));
+}
+function checkTable(){
+  let ok=0,acc=0;
+  $$('#tblArea .inp').forEach(inp=>{const it=tItems[inp.dataset.i], r=judge(inp.value,[it.ans]), fb=$('#tfb'+inp.dataset.i);
+    inp.classList.remove('ok','acc','no');
+    if(r==='ok'){ok++;inp.classList.add('ok');fb.className='fb ok';fb.innerHTML='정답! '+`<a href="#" data-say="${it.ans}" style="color:inherit">🔊</a>`;}
+    else if(r==='acc'){acc++;inp.classList.add('acc');fb.className='fb acc';fb.textContent='강세 표시 확인 → '+it.ans;}
+    else {inp.classList.add('no');fb.className='fb no';fb.textContent=r==='empty'?'비어 있어요':'다시 생각해 봐요';}
+  });
+  const tot=tItems.length, res=$('#tblResult');
+  res.className='result show '+(ok===tot?'good':ok+acc>=tot*0.6?'mid':'bad');
+  res.textContent=ok===tot?`🎉 완벽해요! ${ok}/${tot}`:`${ok}/${tot} 정답${acc?` · 강세만 틀림 ${acc}개`:''} — 빨간 칸을 다시 고쳐 보세요.`;
+  addCorrect(ok);
+}
+$$('#tblMode button').forEach(b=>b.onclick=()=>{$$('#tblMode button').forEach(x=>x.classList.toggle('on',x===b));tMode=b.dataset.m;renderVerbChips();buildTable();});
+$('#tblCheck').onclick=checkTable;
+$('#tblShow').onclick=()=>{$$('#tblArea .inp').forEach(inp=>{const it=tItems[inp.dataset.i];const fb=$('#tfb'+inp.dataset.i);
+  if(!inp.classList.contains('ok')){fb.className='fb acc';fb.innerHTML='정답: <b>'+esc(it.ans)+'</b>';}});};
+$('#tblReset').onclick=buildTable;
+renderVerbChips();buildTable();
+
+/* ---------- drill ---------- */
+const drill={started:false,n:0,score:0,streak:0,q:null,answered:false,wrong:[]};
+function makeQ(){
+  const types=$$('#drillOpts input[type=checkbox][value]').filter(c=>c.checked).map(c=>c.value);
+  const onlyIrr=$('#onlyIrr').checked;
+  const t=pick(types.length?types:['ger','prog','pret']);
+  if(t==='ger'||t==='prog'){
+    const pool=onlyIrr?Object.keys(GER_IRR):GER_VERBS; const v=pick(pool);
+    if(t==='ger') return {t,label:'현재분사',q:`${v} → ?`,mean:MEAN[v],ans:[gerund(v)],say:gerund(v)};
+    const i=Math.floor(Math.random()*6), sub=pick(PSHORT[i]);
+    const a=`${ESTAR[i]} ${gerund(v)}`;
+    return {t,label:'현재진행형 (estar + 현재분사)',q:`<span class="pp">${sub}</span> + ${v}`,mean:`${MEAN[v]} → “~하는 중이다”`,ans:[a,`${sub} ${a}`],say:`${sub} ${a}`};
+  }
+  const pool=onlyIrr?Object.keys(PRET_IRR):[...Object.keys(PRET_IRR),...PRET_REG];
+  const v=pick(pool), i=Math.floor(Math.random()*6), sub=pick(PSHORT[i]), f=pret(v)[i];
+  return {t,label:'단순과거',q:`<span class="pp">${sub}</span> + ${v}`,mean:`${MEAN[v]} → “~했다”`,ans:[f,`${sub} ${f}`],say:`${sub} ${f}`};
+}
+function startDrill(){
+  Object.assign(drill,{started:true,n:0,score:0,streak:0,wrong:[]});
+  $('#drillEnd').style.display='none';$('#drillBox').style.display='block';nextQ();
+}
+function nextQ(){
+  if(drill.n>=10) return endDrill();
+  drill.n++;drill.q=makeQ();drill.answered=false;
+  $('#dNo').textContent=drill.n;$('#dScore').textContent=drill.score;$('#dStreak').textContent=drill.streak;
+  $('#dBar').style.width=((drill.n-1)*10)+'%';
+  const ty=$('#dType');ty.textContent=drill.q.label;ty.className='dtype t-'+drill.q.t;
+  $('#dQ').innerHTML=drill.q.q;$('#dMean').textContent=drill.q.mean;
+  const inp=$('#dInput');inp.value='';inp.className='inp dinput';inp.focus();
+  $('#dFb').innerHTML='';$('#dSubmit').textContent='제출';
+}
+function submitDrill(skip){
+  if(drill.answered){nextQ();return;}
+  const inp=$('#dInput'), r=skip?'no':judge(inp.value,drill.q.ans);
+  if(r==='empty'){inp.focus();return;}
+  drill.answered=true; const a=drill.q.ans[0];
+  if(r==='ok'){drill.score++;drill.streak++;addCorrect();inp.classList.add('ok');
+    $('#dFb').innerHTML=`<span style="color:var(--green)">✅ ¡Muy bien! <b>${esc(a)}</b></span>`;
+    if(drill.streak>stats.best){stats.best=drill.streak;saveStats();}}
+  else if(r==='acc'){drill.streak=0;inp.classList.add('acc');drill.wrong.push(drill.q);
+    $('#dFb').innerHTML=`<span style="color:#a77000">✏️ 거의 맞았어요! 강세 표시 확인 → <b>${esc(a)}</b></span>`;}
+  else {drill.streak=0;inp.classList.add('no');drill.wrong.push(drill.q);
+    $('#dFb').innerHTML=`<span style="color:var(--red)">❌ 정답: <b>${esc(a)}</b></span>`;}
+  say(drill.q.say);
+  $('#dScore').textContent=drill.score;$('#dStreak').textContent=drill.streak;$('#dBar').style.width=(drill.n*10)+'%';
+  $('#dSubmit').textContent=drill.n>=10?'결과 보기':'다음 문제 →';
+}
+function endDrill(){
+  $('#drillBox').style.display='none';const e=$('#drillEnd');e.style.display='block';
+  const msg=drill.score===10?'🏆 만점! ¡Perfecto!':drill.score>=7?'👏 아주 잘했어요!':drill.score>=4?'💪 조금만 더!':'📘 개념 정리를 한 번 더 보고 와요!';
+  e.innerHTML=`<div class="dq">${drill.score} / 10</div><div class="dmean" style="font-size:18px">${msg}</div>
+   ${drill.wrong.length?`<div class="summary"><b>다시 볼 것</b><ul>${drill.wrong.map(q=>`<li>${q.q.replace(/<[^>]+>/g,'')} → <b>${esc(q.ans[0])}</b> <a href="#" data-say="${esc(q.say)}">🔊</a></li>`).join('')}</ul></div>`:''}
+   <div class="btns" style="justify-content:center"><button class="btn pri" id="dAgain">한 판 더!</button></div>`;
+  $('#dAgain').onclick=startDrill;
+}
+$('#dSubmit').onclick=()=>submitDrill(false);
+$('#dSkip').onclick=()=>{ if(!drill.answered) submitDrill(true); else nextQ(); };
+$('#dInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitDrill(false);}});
+$$('#drillOpts input').forEach(c=>c.onchange=()=>{ if(drill.started) startDrill(); });
+
+/* ---------- sentences ---------- */
+const TAGS={ger:['~하면서','t-ger'],prog:['현재진행형','t-prog'],pret:['단순과거','t-pret']};
+function renderSent(f){
+  $('#sentList').innerHTML=SENT.map((s,i)=>({s,i})).filter(({s})=>f==='all'||s.t===f).map(({s,i})=>`
+   <div class="sent" data-i="${i}">
+     <div class="ko"><span class="tag ${TAGS[s.t][1]}">${TAGS[s.t][0]}</span>${esc(s.ko)}</div>
+     <div class="row"><input class="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="스페인어로 써 보세요">
+       <button class="btn pri sc">확인</button><button class="small sh">💡 힌트</button><button class="small sa">정답</button></div>
+     <div class="fb"></div>
+     <div class="hint">💡 ${esc(s.hint)}</div>
+     <div class="ans">✅ <b>${esc(s.ans[0])}</b> ${sayBtn(s.ans[0])}${s.ans.length>1?`<div style="font-size:13px;color:var(--mute);margin-top:4px">다른 정답: ${s.ans.slice(1).map(esc).join(' / ')}</div>`:''}</div>
+   </div>`).join('');
+  $$('#sentList .sent').forEach(box=>{
+    const s=SENT[box.dataset.i], inp=box.querySelector('.inp'), fb=box.querySelector('.fb');
+    const check=()=>{const r=judge(inp.value,expand(s.ans));inp.classList.remove('ok','acc','no');
+      if(r==='ok'){inp.classList.add('ok');fb.className='fb ok';fb.textContent='🎉 정답! ¡Excelente!';addCorrect();say(inp.value);}
+      else if(r==='acc'){inp.classList.add('acc');fb.className='fb acc';fb.textContent='✏️ 거의 맞았어요! 강세 표시(á é í ó ú)를 확인해 보세요.';}
+      else if(r==='empty'){fb.className='fb no';fb.textContent='문장을 입력해 주세요.';}
+      else {inp.classList.add('no');fb.className='fb no';fb.textContent='❌ 다시 도전! 동사 형태와 단어 순서를 확인해 보세요. (힌트 버튼 활용)';}};
+    box.querySelector('.sc').onclick=check;
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter') check();});
+    box.querySelector('.sh').onclick=()=>box.querySelector('.hint').classList.toggle('show');
+    box.querySelector('.sa').onclick=()=>box.querySelector('.ans').classList.toggle('show');
+  });
+}
+$$('#sentFilter button').forEach(b=>b.onclick=()=>{$$('#sentFilter button').forEach(x=>x.classList.toggle('on',x===b));renderSent(b.dataset.f);});
+renderSent('all');
+
+/* ---------- error find ---------- */
+let eOrder=shuffle(ERR.map((_,i)=>i)), ePos=0, eScore=0, eFound=false, eDone=false;
+$('#eTot').textContent=ERR.length;
+const clean=w=>w.replace(/[¿?¡!.,;:]/g,'');
+function renderErr(){
+  const it=ERR[eOrder[ePos]]; eFound=false; eDone=false;
+  $('#eNo').textContent=ePos+1;$('#eScore').textContent=eScore;
+  $('#eSent').innerHTML=it.s.split(' ').map((w,i)=>`<button class="word" data-w="${esc(clean(w))}">${esc(w)}</button>`).join('');
+  $('#eStep').className='efstep';$('#eWhy').className='why';$('#eFb').innerHTML='';
+  const inp=$('#eInput');inp.value='';inp.className='inp';
+  $$('#eSent .word').forEach(b=>b.onclick=()=>{
+    if(eFound||eDone) return;
+    if(b.dataset.w===it.w){eFound=true;b.classList.add('bad');$('#eStep').className='efstep show';$('#eFb').innerHTML='<span style="color:var(--green)">👀 찾았어요! 이제 고쳐 써 보세요.</span>';setTimeout(()=>inp.focus(),50);}
+    else {b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');$('#eFb').innerHTML='<span style="color:var(--mute)">그 단어는 맞아요. 다른 곳을 찾아보세요!</span>';}
+  });
+}
+function checkErr(){
+  if(eDone) return; const it=ERR[eOrder[ePos]], inp=$('#eInput'), r=judge(inp.value,[it.f]);
+  inp.classList.remove('ok','acc','no');
+  if(r==='ok'){eDone=true;eScore++;addCorrect();inp.classList.add('ok');$('#eFb').innerHTML=`<span style="color:var(--green)">✅ 정답! ${esc(it.w)} → <b>${esc(it.f)}</b></span>`;
+    $('#eWhy').innerHTML='💡 '+it.why+' '+sayBtn(it.s.replace(it.w,it.f));$('#eWhy').className='why show';$('#eScore').textContent=eScore;}
+  else if(r==='acc'){inp.classList.add('acc');$('#eFb').innerHTML='<span style="color:#a77000">✏️ 거의! 강세 표시를 확인해 보세요.</span>';}
+  else if(r!=='empty'){inp.classList.add('no');$('#eFb').innerHTML='<span style="color:var(--red)">❌ 다시 생각해 보세요.</span>';}
+}
+$('#eCheck').onclick=checkErr;
+$('#eInput').addEventListener('keydown',e=>{if(e.key==='Enter') checkErr();});
+$('#eReveal').onclick=()=>{const it=ERR[eOrder[ePos]];eDone=true;
+  $$('#eSent .word').forEach(b=>{if(b.dataset.w===it.w) b.classList.add('bad');});
+  $('#eFb').innerHTML=`<span style="color:var(--blue)">정답: ${esc(it.w)} → <b>${esc(it.f)}</b></span>`;
+  $('#eWhy').innerHTML='💡 '+it.why+' '+sayBtn(it.s.replace(it.w,it.f));$('#eWhy').className='why show';};
+$('#eNext').onclick=()=>{ePos++; if(ePos>=ERR.length){
+    $('#eSent').innerHTML=`<div style="font-size:20px;font-weight:700">🎉 모든 문제 완료! ${eScore} / ${ERR.length}</div>`;
+    $('#eStep').className='efstep';$('#eWhy').className='why';$('#eFb').innerHTML='';
+    eOrder=shuffle(ERR.map((_,i)=>i));ePos=-1;eScore=0;$('#eNext').textContent='처음부터 다시 →';return;}
+  $('#eNext').textContent='다음 문제 →';renderErr();};
+renderErr();
+$('#misList').innerHTML=ERR.map(it=>`<div class="mis"><span class="w">${esc(it.w)}</span> → <span class="r">${esc(it.f)}</span><div style="color:var(--mute);margin-top:4px">${it.why}</div></div>`).join('');
+
+/* ---------- init from hash ---------- */
+const h=location.hash.replace('#','');
+if(['learn','table','drill','sent','err'].includes(h)) openTab(h);
+</script>
+</body>
+</html>
